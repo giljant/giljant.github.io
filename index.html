@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antonio Gilja | Full-stack developer &amp; web designer, Zagreb</title>
-<meta name="description" content="Antonio Gilja, full-stack developer and web designer in Zagreb. Interfaces, REST and GraphQL APIs, databases and DevOps, plus personal visual concepts and website proposals.">
+<title>Antonio Gilja | Full-stack developer &amp; motion designer, Zagreb</title>
+<meta name="description" content="Antonio Gilja, full-stack developer and motion designer in Zagreb. Web applications from interface to infrastructure, plus motion graphics, video ads and 3D in Blender for clients like Sportify.">
 <meta name="theme-color" content="#0a0b0a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0b0a'/><text x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='46' fill='%233ee07a'>g</text></svg>">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://giljant.github.io/">
-<meta property="og:title" content="Antonio Gilja | Full-stack developer &amp; web designer">
-<meta property="og:description" content="Full-stack web development from interface to infrastructure, personal visual concepts and website proposals. Zagreb, Croatia.">
+<meta property="og:title" content="Antonio Gilja | Full-stack developer &amp; motion designer">
+<meta property="og:description" content="Web applications from interface to infrastructure, motion graphics, video ads and 3D in Blender. Zagreb, Croatia.">
 <meta property="og:image" content="https://giljant.github.io/img/og.jpg">
 <meta property="og:image:width" content="1500">
 <meta property="og:image:height" content="788">
-<meta property="og:image:alt" content="Antonio Gilja, full-stack developer and web designer in Zagreb. The surname is set in green ASCII characters.">
+<meta property="og:image:alt" content="Antonio Gilja, full-stack developer and motion designer in Zagreb. The surname is set in green ASCII characters.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,53 +92,67 @@ a{color:inherit}
 .code-card .s5{color:#ffffff}
 .code-card .s6{color:#ffff00}
 
-/* proposals */
-.proposals{border-top:1px solid var(--rule);padding-top:clamp(64px,9vw,120px)}
-.case{border-top:1px solid var(--rule);padding-top:clamp(56px,8vw,110px)}
-.case-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px var(--gut);padding-bottom:clamp(40px,6vw,72px)}
-.case-no{grid-column:1/span 2;font:850 clamp(4rem,9vw,8.5rem)/.78 var(--sans);font-stretch:125%;color:var(--green);letter-spacing:-.05em}
-.case-title{grid-column:3/span 10}
-.case-title .k{color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
-.case h2{font:850 clamp(3rem,9vw,8rem)/.82 var(--sans);font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em;margin-top:14px}
-.case h2 em{display:block;font:300 .4em/1.15 var(--serif);text-transform:none;letter-spacing:-.01em;color:var(--fg-2);margin-top:.3em}
-.brief{grid-column:3/span 6;font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.45;text-wrap:pretty}
-.specs{grid-column:10/span 3;border-top:1px solid var(--fg);font-size:.95rem;line-height:1.35}
-.specs div{display:grid;grid-template-columns:5rem 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule)}
-.specs dt{color:var(--muted);padding-top:.25em}
+/* motion: client video work. Posters first; video loads only on hover or in the player. */
+.motion{border-top:1px solid var(--rule);padding-block:clamp(64px,9vw,120px)}
+.reel{min-width:0}
+.reel-media{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;overflow:hidden;background:var(--bg-2);color:var(--fg);cursor:pointer}
+.reel-media img,.reel-media video,.led img,.led video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-media video,.led video{opacity:0;transition:opacity .25s}
+.playing>video{opacity:1}
+.reel-dur,.reel-play{position:absolute;bottom:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 78%,transparent);font:600 .72rem/1 var(--sans);font-stretch:112%;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.reel-dur{right:12px;height:28px;padding:0 10px;border-radius:2px}
+.reel-play{left:12px;width:40px;height:40px;border-radius:50%;transition:background-color .25s,color .25s}
+.reel-play svg{width:14px;height:14px;margin-left:2px;fill:currentColor}
+.reel-media:hover .reel-play,.reel-media:focus-visible .reel-play{background:var(--green);color:var(--on-green)}
+.reel h3{font:800 1.2rem/1.1 var(--sans);font-stretch:118%;letter-spacing:-.02em;margin-top:18px}
+.reel .desc{color:var(--fg-2);font-size:1rem;line-height:1.45;margin-top:8px;text-wrap:pretty}
+.reel .client{font:500 .8rem/1.4 var(--sans);color:var(--muted);margin-top:12px}
+.feature{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px var(--gut);align-items:end;padding-bottom:clamp(56px,7vw,96px)}
+.feature+.feature{border-top:1px solid var(--rule);padding-top:clamp(56px,7vw,96px)}
+.feature>.reel-media{grid-column:1/span 8;aspect-ratio:16/9}
+.feature .reel-text{grid-column:9/span 4}
+.feature h3{font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1;font-stretch:125%;letter-spacing:-.035em;margin-top:0}
+.feature .desc{font-size:1.08rem;max-width:44ch;margin-top:14px}
+.rig{grid-column:5/span 8;display:grid;gap:10px}
+.rig .reel-media{aspect-ratio:16/9;background:#000}
+.feature .rig~.reel-text{grid-column:1/span 4;grid-row:1}
+.led{position:relative;aspect-ratio:1280/96;background:#000;overflow:hidden}
+.reel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(44px,5vw,68px) var(--gut);border-top:1px solid var(--rule);padding-top:clamp(56px,7vw,96px)}
+.motion-note{margin-top:clamp(56px,7vw,96px);padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);font-size:.95rem}
 
-/* plate */
-.plate{background:var(--bg-2);border-block:1px solid var(--rule);padding:clamp(28px,4vw,48px) 0 0;position:relative}
-.plate-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-bottom:22px}
-.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--rule);border-radius:3px}
-.tabs button{font:600 .82rem/1 var(--sans);font-stretch:110%;letter-spacing:.02em;color:var(--fg);background:transparent;border:0;padding:10px 14px;border-radius:2px;cursor:pointer;opacity:.65;transition:background .3s,color .3s,opacity .3s}
-.tabs button:hover{opacity:1}
-.tabs button[aria-pressed="true"]{background:var(--green);color:var(--on-green);opacity:1}
-.plate-bar .hint{color:var(--muted);margin-left:auto}
-.plate-bar .open{font:500 .9rem var(--sans);text-decoration:none}
-.plate-bar .open:hover{color:var(--green)}
-.stage{--screen-h:clamp(420px,56vw,680px);--phone-h:clamp(420px,38vw,520px);display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,18vw,240px);gap:0 clamp(24px,2.4vw,32px);align-items:start}
-.desk{position:relative}
-.screen{height:var(--screen-h);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:#fff;border-radius:4px 4px 0 0}
-.screen::-webkit-scrollbar{display:none}
-.screen img{width:100%;height:auto;transition:opacity .35s}
-.screen img.swap{opacity:0}
-.meter{position:absolute;right:-14px;top:0;bottom:0;width:2px;background:var(--rule)}
-.meter i{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--green);transform-origin:top;transform:scaleY(0)}
-.mob{position:relative;z-index:2}
-.device{background:#000;padding:6px;border-radius:26px;box-shadow:0 40px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1) inset}
-.device .screen{height:calc(var(--phone-h) - 12px);border-radius:20px}
-.nomob{display:grid;place-items:center;text-align:center;height:var(--phone-h);border:1px dashed var(--rule);border-radius:26px;padding:24px;font:400 1.05rem/1.4 var(--serif);color:var(--fg-2)}
-figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 0 18px;color:var(--muted);font-size:.95rem}
-figcaption b{font:600 .7rem/1.6 var(--sans);font-stretch:118%;letter-spacing:.16em;text-transform:uppercase;color:var(--fg)}
-.mob figcaption{flex-direction:column;gap:4px}
-
-/* what I did */
-.did{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px var(--gut);padding-block:clamp(64px,8vw,110px) clamp(80px,11vw,150px)}
-.did h3{grid-column:1/span 2;font-weight:400;color:var(--muted)}
-.did ol{grid-column:3/span 10;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gut);counter-reset:d}
-.did li{counter-increment:d;display:grid;grid-template-columns:2.6rem 1fr;padding:16px 0 18px;border-top:1px solid var(--rule);line-height:1.45;color:var(--fg-2);text-wrap:pretty}
-.did li::before{content:counter(d,decimal-leading-zero);font:600 .72rem/2.2 var(--sans);font-stretch:118%;color:var(--green)}
-.did li:first-child{grid-column:1/-1;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.35;color:var(--fg);border-top-color:var(--fg);padding-bottom:26px}
+/* video player */
+.player{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;background:var(--bg);color:var(--fg);
+  --w:calc(100vw - 24px);--h:calc(100vh - 236px)}
+.player[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.player::backdrop{background:var(--bg)}
+.player-stage{display:grid;place-items:center;align-content:center;gap:10px;min-height:0;padding:64px 12px 12px}
+.pv{display:block;width:min(var(--w),var(--h)*9/16);aspect-ratio:9/16;background:#000}
+.player.wide .pv{width:min(var(--w),var(--h)*16/9);aspect-ratio:16/9}
+.player.rigged .pv,.player.rigged .pled{width:min(var(--w),(var(--h) - 10px)/.6375)}
+.pled{display:block;aspect-ratio:1280/96;background:#000}
+.player-info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:end;padding:14px var(--gut) max(18px,env(safe-area-inset-bottom))}
+.player-info h2{font:800 clamp(1.3rem,2.4vw,2rem)/1.05 var(--sans);font-stretch:125%;letter-spacing:-.03em}
+.player-info .desc{color:var(--fg-2);font-size:1rem;line-height:1.45;text-wrap:pretty}
+.player-info .client{font:500 .8rem/1.4 var(--sans);color:var(--muted)}
+.player-nav{grid-column:2;grid-row:1/span 3;display:flex;align-items:center;gap:8px}
+.player-count{min-width:3.6em;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+.player .copy{min-height:44px}
+.player-close{position:absolute;top:10px;right:var(--gut);z-index:2}
+@supports (height:100dvh){.player{--h:calc(100dvh - 236px)}}
+@media (max-width:899px){
+  .player-info{grid-template-columns:minmax(0,1fr)}
+  .player-nav{grid-column:1;grid-row:auto;justify-content:space-between;margin-top:8px}
+}
+@media (max-width:599px){.player-info .desc{display:none}}
+@media (min-width:900px){
+  .player{--w:calc(100vw - 23rem - 64px);--h:calc(100vh - 64px)}
+  @supports (height:100dvh){.player{--h:calc(100dvh - 64px)}}
+  .player[open]{grid-template-columns:minmax(0,1fr) 21rem;grid-template-rows:1fr}
+  .player-stage{padding:32px}
+  .player-info{grid-template-columns:1fr;align-content:end;align-items:start;gap:12px;padding:32px var(--gut) 40px 0}
+  .player-nav{grid-column:1;grid-row:auto;margin-top:16px}
+  .player-close{top:24px}
+}
 
 /* concepts */
 .concepts{border-top:1px solid var(--rule);padding-block:clamp(64px,9vw,120px)}
@@ -234,25 +248,19 @@ figcaption b{font:600 .7rem/1.6 var(--sans);font-stretch:118%;letter-spacing:.16
 @media (max-width:980px){
   .lede p,.code-card,.facts{grid-column:1/-1;grid-row:auto}
   .code-card,.facts{max-width:520px}
-  .case-no,.case-title,.brief,.specs{grid-column:1/-1}
-  .specs{max-width:520px}
-  .did h3,.did ol{grid-column:1/-1}
+  .feature>.reel-media,.feature .reel-text,.rig,.feature .rig~.reel-text{grid-column:1/-1;grid-row:auto}
+  .reel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .process-head,.steps,.tools{grid-column:1/-1}
   .process-head{grid-row:auto;position:static}
 }
 @media (max-width:700px){
   .hero .row{flex-direction:column;gap:4px}
   .name .ln:last-child{text-align:left}
-  .stage{grid-template-columns:minmax(0,1fr)}
-  .meter{display:none}
-  .stage{--screen-h:62vh;--phone-h:460px}
-  .mob{width:min(240px,72vw);justify-self:center;margin:24px 0 8px}
-  .nomob{height:auto;margin-bottom:24px;min-height:160px}
-  figcaption{flex-wrap:wrap;gap:2px 12px}
-  figcaption b{white-space:nowrap}
-  .did{padding-top:56px}
-  .plate-bar .hint{margin-left:0;width:100%}
-  .did ol{grid-template-columns:minmax(0,1fr)}
+  .reel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 14px}
+  .reel-dur{right:8px;bottom:8px;height:24px;padding:0 7px}
+  .reel-play{left:8px;bottom:8px;width:34px;height:34px}
+  .reel-grid h3{font-size:1.02rem;margin-top:14px}
+  .reel-grid .desc{font-size:.92rem}
   .steps li{grid-template-columns:2.8rem 1fr 48px}
   .steps p{grid-column:2}
   .pic{grid-column:3;grid-row:1/span 2;align-self:start;width:48px;height:48px;margin-block:0}
@@ -281,7 +289,7 @@ figcaption b{font:600 .7rem/1.6 var(--sans);font-stretch:118%;letter-spacing:.16
 }
 
 @media (prefers-reduced-motion:no-preference){
-  html,.screen{scroll-behavior:smooth}
+  html{scroll-behavior:smooth}
 }
 @media (prefers-reduced-motion:reduce){.pl .preload{display:none}}
 </style>
@@ -294,16 +302,16 @@ figcaption b{font:600 .7rem/1.6 var(--sans);font-stretch:118%;letter-spacing:.16
 <header class="mast">
   <div class="wrap">
     <a class="home k" href="#top">A. Gilja</a>
-    <nav class="k" aria-label="Sections"><a href="#process">Process</a><a href="#concepts">Concepts</a><a href="#proposals">Proposals</a><a href="#contact">Contact</a></nav>
+    <nav class="k" aria-label="Sections"><a href="#process">Process</a><a href="#concepts">Concepts</a><a href="#motion">Motion</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
 <main>
   <section class="hero wrap" aria-labelledby="name">
-    <div class="row k"><span>Full-stack developer &amp; web designer</span><span>Zagreb, Croatia</span></div>
+    <div class="row k"><span>Full-stack developer &amp; motion designer</span><span>Zagreb, Croatia</span></div>
     <h1 class="name" id="name" aria-label="Antonio Gilja"><span class="ln"><span>Antonio</span></span><span class="ln"><span><em>Gilja</em></span></span></h1>
     <div class="lede">
-      <p>I design and build web applications for small and medium-sized businesses, end to end: the interface, the REST and GraphQL APIs, the database, and the Docker and CI/CD setup it all runs on. <i>On the side, I make personal visual projects.</i></p>
+      <p>I design and build web applications for small and medium-sized businesses, end to end: the interface, the REST and GraphQL APIs, the database, and the Docker and CI/CD setup it all runs on. I also make motion graphics, video ads and 3D in Blender. <i>On the side, I make personal visual projects.</i></p>
       <figure class="code-card" aria-label="Code sample">
         <div class="titlebar" aria-hidden="true"><span class="file">antonio.js</span><span class="tb minimize"><svg viewBox="0 0 10.2 1"><rect width="10.2" height="1"/></svg></span><span class="tb maximize"><svg viewBox="0 0 10 10"><path d="M0,0v10h10V0H0z M9,9H1V1h8V9z"/></svg></span><span class="tb close"><svg viewBox="0 0 10 10"><polygon points="10.2,0.7 9.5,0 5.1,4.4 0.7,0 0,0.7 4.4,5.1 0,9.5 0.7,10.2 5.1,5.8 9.5,10.2 10.2,9.5 5.8,5.1"/></svg></span></div>
 <pre><code><span class="cm">// hand-written, like this site</span>
@@ -313,6 +321,7 @@ figcaption b{font:600 .7rem/1.6 var(--sans);font-stretch:118%;letter-spacing:.16
   <span class="s3">back</span><span class="operator">:</span> <span class="rounds">[</span><span class="s1">'Node'</span>, <span class="s1">'Python'</span>, <span class="s1">'Java'</span>, <span class="s1">'.NET'</span><span class="rounds">]</span>,
   <span class="s3">data</span><span class="operator">:</span> <span class="rounds">[</span><span class="s1">'Postgres'</span>, <span class="s1">'MySQL'</span>, <span class="s1">'Mongo'</span><span class="rounds">]</span>,
   <span class="s3">ops</span><span class="operator">:</span> <span class="rounds">[</span><span class="s1">'Docker'</span>, <span class="s1">'K8s'</span>, <span class="s1">'AWS'</span>, <span class="s1">'CI/CD'</span><span class="rounds">]</span>,
+  <span class="s3">motion</span><span class="operator">:</span> <span class="rounds">[</span><span class="s1">'GSAP'</span>, <span class="s1">'Three.js'</span>, <span class="s1">'Blender'</span><span class="rounds">]</span>,
   <span class="s3">since</span><span class="operator">:</span> <span class="s4">2018</span>,
 <span class="curlies">}</span><span class="sc">;</span>
 
@@ -326,7 +335,7 @@ figcaption b{font:600 .7rem/1.6 var(--sans);font-stretch:118%;letter-spacing:.16
       </figure>
       <dl class="facts">
         <div><dt class="k">Since</dt><dd>Writing HTML &amp; CSS since 2018</dd></div>
-        <div><dt class="k">Explore</dt><dd>Web apps, sites &amp; visual concepts</dd></div>
+        <div><dt class="k">Explore</dt><dd>Web apps, video &amp; visual concepts</dd></div>
       </dl>
     </div>
   </section>
@@ -357,7 +366,7 @@ figcaption b{font:600 .7rem/1.6 var(--sans);font-stretch:118%;letter-spacing:.16
         <div><dt class="k">Databases</dt><dd>PostgreSQL, MySQL &amp; MariaDB, MongoDB, SQLite, Firebase, Supabase</dd></div>
         <div><dt class="k">DevOps</dt><dd>Docker, Kubernetes, Terraform, GitHub Actions, Git</dd></div>
         <div><dt class="k">Cloud &amp; hosting</dt><dd>AWS, Google Cloud, Azure, Linux &amp; Nginx, Vercel, Netlify</dd></div>
-        <div><dt class="k">Motion</dt><dd>After Effects</dd></div>
+        <div><dt class="k">Motion &amp; 3D</dt><dd>GSAP, Three.js, Blender</dd></div>
       </dl>
     </div>
   </section>
@@ -433,117 +442,134 @@ figcaption b{font:600 .7rem/1.6 var(--sans);font-stretch:118%;letter-spacing:.16
     </div>
   </section>
 
-  <section class="proposals" id="proposals" aria-labelledby="proposals-title">
-    <header class="wrap sec-head">
-      <div>
-        <p class="k">Website proposals / Figma</p>
-        <h2 id="proposals-title">Web <em>designs.</em></h2>
-      </div>
-      <div class="sec-intro">
-        <p>Two website designs I made for Croatian companies. Neither is the company’s live site. They show how I structure pages, plan for search and lay out mobile on its own terms.</p>
-      </div>
-    </header>
+  <section class="motion" id="motion" aria-labelledby="motion-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <h2 id="motion-title">Made to <em>move.</em></h2>
+        </div>
+        <div class="sec-intro">
+          <p>Video I make for Sportify, a Croatian platform that sports clubs use to sell tickets, run memberships and reach their fans. An explainer, a loop for stadium screens and Reels for Instagram and Facebook, animated in code and in Blender.</p>
+        </div>
+      </header>
 
-  <article class="case" id="ltg" aria-labelledby="ltg-title">
-    <div class="wrap case-head">
-      <div class="case-no" aria-hidden="true">01</div>
-      <div class="case-title">
-        <p class="k"><span>Design proposal</span><span>2026</span><span>Construction</span></p>
-        <h2 id="ltg-title">LTG <em>a website proposal for a general contractor</em></h2>
-      </div>
-      <p class="brief">LTG is a Croatian construction company with more than 30 years of work, from shell construction and facades to turnkey handover. I designed a proposal for their website: one site that shows the full range of what they do, proves they can be trusted with large buildings and turns visitors into quote requests. It is not their live site.</p>
-      <dl class="specs">
-        <div><dt class="k">Role</dt><dd>Website design</dd></div>
-        <div><dt class="k">Tool</dt><dd>Figma</dd></div>
-        <div><dt class="k">Scope</dt><dd>Desktop + mobile</dd></div>
-        <div><dt class="k">Shown</dt><dd>Homepage, Facade services</dd></div>
-      </dl>
-    </div>
+      <article class="reel feature">
+        <button class="reel-media" type="button" data-src="media/sportify-intro.mp4" data-wide aria-label="Play Sportify in two minutes with sound, 2:21">
+          <img src="media/sportify-intro.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <video src="media/sportify-intro.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="reel-dur" aria-hidden="true">2:21</span>
+        </button>
+        <div class="reel-text">
+          <h3>Sportify in two minutes</h3>
+          <p class="desc">An explainer for club boards that walks through the whole platform, from tickets and memberships to the sports school and donations, and ends on an invitation to book a demo.</p>
+          <p class="client">Sportify</p>
+        </div>
+      </article>
 
-    <div class="plate viewer">
-      <div class="wrap">
-        <div class="plate-bar">
-          <div class="tabs" role="group" aria-label="LTG pages">
-            <button type="button" aria-pressed="true" data-d="img/ltg-home-desktop.jpg" data-m="img/ltg-home-mobile.jpg" data-n="Homepage">Homepage</button>
-            <button type="button" aria-pressed="false" data-d="img/ltg-facades-desktop.jpg" data-m="img/ltg-facades-mobile.jpg" data-n="Facade services">Facade services</button>
+      <article class="reel feature">
+        <div class="rig">
+          <button class="reel-media" type="button" data-src="media/stadium-screen.mp4" data-wide data-led="media/stadium-led.mp4" aria-label="Play the stadium screen loop, 0:30, no sound">
+            <img src="media/stadium-screen.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            <video src="media/stadium-screen.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="reel-dur" aria-hidden="true">0:30</span>
+          </button>
+          <div class="led" aria-hidden="true">
+            <img src="media/stadium-led.webp" alt="" width="1280" height="96" loading="lazy" decoding="async">
+            <video src="media/stadium-led.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
           </div>
-          <span class="hint k">Scroll inside the screens</span>
-          <a class="open u js-open" href="img/ltg-home-desktop.jpg" target="_blank" rel="noopener">Open full page ↗</a>
         </div>
-        <div class="stage">
-          <figure class="desk">
-            <div class="screen" tabindex="0" aria-label="Desktop design, scrollable"><img class="js-d" src="img/ltg-home-desktop.jpg" alt="LTG Homepage, desktop design" loading="lazy" width="1200" height="3753"></div>
-            <div class="meter" aria-hidden="true"><i></i></div>
-            <figcaption><b>Desktop</b><span class="js-cap">Homepage · 1200 px</span></figcaption>
-          </figure>
-          <figure class="mob">
-            <div class="device js-phone"><div class="screen" tabindex="0" aria-label="Mobile design, scrollable"><img class="js-m" src="img/ltg-home-mobile.jpg" alt="LTG Homepage, mobile design" loading="lazy" width="472" height="3682"></div></div>
-            <figcaption class="js-mcap"><b>Mobile</b><span>Designed separately</span></figcaption>
-          </figure>
+        <div class="reel-text">
+          <h3>Stadium screen loop</h3>
+          <p class="desc">A 30-second loop for the big screen, with a matching strip for the LED boards around the pitch. The Sportify mark forms in chrome, then the app and where to download it. Made in Blender.</p>
+          <p class="client">Sportify, shown on stadium screens</p>
         </div>
+      </article>
+
+      <div class="reel-grid">
+        <article class="reel">
+          <button class="reel-media" type="button" data-src="media/olmissum-barcelona.mp4" aria-label="Play Olmissum vs FC Barcelona with sound, 0:16">
+            <img src="media/olmissum-barcelona.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+            <video src="media/olmissum-barcelona.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="reel-dur" aria-hidden="true">0:16</span>
+          </button>
+          <h3>Olmissum vs FC Barcelona</h3>
+          <p class="desc">Ticket launch for a UEFA Futsal Champions League round-of-16 match, cut to the beat.</p>
+          <p class="client">Sportify × MNK Olmissum</p>
+        </article>
+        <article class="reel">
+          <button class="reel-media" type="button" data-src="media/events-promo.mp4" aria-label="Play The journey of a ticket with sound, 0:26">
+            <img src="media/events-promo.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+            <video src="media/events-promo.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="reel-dur" aria-hidden="true">0:26</span>
+          </button>
+          <h3>The journey of a ticket</h3>
+          <p class="desc">Illustrated promo for event organisers: one paper ticket shows how sales, payment, e-tickets and entry work.</p>
+          <p class="client">Sportify Events</p>
+        </article>
+        <article class="reel">
+          <button class="reel-media" type="button" data-src="media/sportify-film.mp4" aria-label="Play The mark, in 3D with sound, 1:00">
+            <img src="media/sportify-film.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+            <video src="media/sportify-film.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="reel-dur" aria-hidden="true">1:00</span>
+          </button>
+          <h3>The mark, in 3D</h3>
+          <p class="desc">A wordless one-minute brand film: the Sportify mark travels from morning dew on the grass to a floodlit stadium.</p>
+          <p class="client">Sportify</p>
+        </article>
+        <article class="reel">
+          <button class="reel-media" type="button" data-src="media/rudes-segesta.mp4" aria-label="Play Rudeš comes home with sound, 0:16">
+            <img src="media/rudes-segesta.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+            <video src="media/rudes-segesta.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="reel-dur" aria-hidden="true">0:16</span>
+          </button>
+          <h3>Rudeš comes home</h3>
+          <p class="desc">A cup-match Reel that picks up the club’s own chat-message campaign and ends on tickets in the app.</p>
+          <p class="client">Sportify × NK Rudeš</p>
+        </article>
+        <article class="reel">
+          <button class="reel-media" type="button" data-src="media/rijeka-giveaway.mp4" aria-label="Play HNK Rijeka prize draw with sound, 0:30">
+            <img src="media/rijeka-giveaway.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+            <video src="media/rijeka-giveaway.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="reel-dur" aria-hidden="true">0:30</span>
+          </button>
+          <h3>HNK Rijeka prize draw</h3>
+          <p class="desc">Step-by-step explainer of an in-app draw for two VIP tickets, with the app screens animated.</p>
+          <p class="client">Sportify × HNK Rijeka</p>
+        </article>
+        <article class="reel">
+          <button class="reel-media" type="button" data-src="media/platform-3d.mp4" aria-label="Play One platform for the whole club with sound, 0:18">
+            <img src="media/platform-3d.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+            <video src="media/platform-3d.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="reel-dur" aria-hidden="true">0:18</span>
+          </button>
+          <h3>One platform for the whole club</h3>
+          <p class="desc">Meta ad aimed at club boards, with a 3D phone and laptop built in code and one screen per feature.</p>
+          <p class="client">Sportify</p>
+        </article>
+        <article class="reel">
+          <button class="reel-media" type="button" data-src="media/torcida-hajduk.mp4" aria-label="Play Split futsal derby with sound, 0:15">
+            <img src="media/torcida-hajduk.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+            <video src="media/torcida-hajduk.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="reel-dur" aria-hidden="true">0:15</span>
+          </button>
+          <h3>Split futsal derby</h3>
+          <p class="desc">Match announcement in the club’s own colours: who plays, when and where, then where to buy tickets.</p>
+          <p class="client">Sportify × MNK Torcida Biberon</p>
+        </article>
+        <article class="reel">
+          <button class="reel-media" type="button" data-src="media/next-match.mp4" aria-label="Play Weekly match stories with sound, 0:05">
+            <img src="media/next-match.webp" alt="" width="720" height="1280" loading="lazy" decoding="async">
+            <video src="media/next-match.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="reel-dur" aria-hidden="true">0:05</span>
+          </button>
+          <h3>Weekly match stories</h3>
+          <p class="desc">A reusable Instagram story template, filled each week with fixtures from the Sportify API in the home club’s colours.</p>
+          <p class="client">Sportify × HNK Orijent 1919</p>
+        </article>
       </div>
-    </div>
 
-    <div class="wrap did">
-      <h3 class="k">What I did</h3>
-      <ol>
-        <li>Built the homepage around their promise of one contractor and one point of responsibility, with a dusk site photo and three proof points right in the hero.</li>
-        <li>Designed the facade page as the template for every service page: a comparison of ETICS, ventilated and aluminium-glass systems, reasons to choose LTG, references, FAQ and a short quote form.</li>
-        <li>Took the palette from the job site itself: charcoal, concrete grey and a rust orange used only for calls to action.</li>
-      </ol>
+      <p class="motion-note">Client work is shown with the permission of Sportify.</p>
     </div>
-  </article>
-
-  <article class="case" id="stem" aria-labelledby="stem-title">
-    <div class="wrap case-head">
-      <div class="case-no" aria-hidden="true">02</div>
-      <div class="case-title">
-        <p class="k"><span>Design proposal</span><span>2026</span><span>Education</span></p>
-        <h2 id="stem-title">STEM-online <em>a proposal for tutoring pages built for local search</em></h2>
-      </div>
-      <p class="brief">STEM-online connects school and university students with tutors from Zagreb’s top technical faculties, in person or online. My proposal is a set of pages that answer local searches like “maths tutoring in Zagreb” and make booking a tutor take as few steps as possible. It is not their live site.</p>
-      <dl class="specs">
-        <div><dt class="k">Role</dt><dd>Website design</dd></div>
-        <div><dt class="k">Tool</dt><dd>Figma</dd></div>
-        <div><dt class="k">Scope</dt><dd>Landing page system</dd></div>
-        <div><dt class="k">Shown</dt><dd>Maths tutoring, Zagreb; Tutoring across Croatia</dd></div>
-      </dl>
-    </div>
-
-    <div class="plate viewer">
-      <div class="wrap">
-        <div class="plate-bar">
-          <div class="tabs" role="group" aria-label="STEM-online pages">
-            <button type="button" aria-pressed="true" data-d="img/stem-zagreb-desktop.jpg" data-m="img/stem-zagreb-mobile.jpg" data-n="Maths tutoring, Zagreb">Maths tutoring, Zagreb</button>
-            <button type="button" aria-pressed="false" data-d="img/stem-croatia-desktop.jpg" data-m="" data-n="Tutoring across Croatia">Tutoring across Croatia</button>
-          </div>
-          <span class="hint k">Scroll inside the screens</span>
-          <a class="open u js-open" href="img/stem-zagreb-desktop.jpg" target="_blank" rel="noopener">Open full page ↗</a>
-        </div>
-        <div class="stage">
-          <figure class="desk">
-            <div class="screen" tabindex="0" aria-label="Desktop design, scrollable"><img class="js-d" src="img/stem-zagreb-desktop.jpg" alt="STEM-online Maths tutoring, Zagreb, desktop design" loading="lazy" width="1200" height="2096"></div>
-            <div class="meter" aria-hidden="true"><i></i></div>
-            <figcaption><b>Desktop</b><span class="js-cap">Maths tutoring, Zagreb · 1200 px</span></figcaption>
-          </figure>
-          <figure class="mob">
-            <div class="device js-phone"><div class="screen" tabindex="0" aria-label="Mobile design, scrollable"><img class="js-m" src="img/stem-zagreb-mobile.jpg" alt="STEM-online Maths tutoring, Zagreb, mobile design" loading="lazy" width="436" height="2236"></div></div>
-            <div class="nomob js-none" hidden>Desktop design only for this page</div>
-            <figcaption class="js-mcap"><b>Mobile</b><span>Two-column tutor grid</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-
-    <div class="wrap did">
-      <h3 class="k">What I did</h3>
-      <ol>
-        <li>Designed one landing page template that works for every subject and city combination, with breadcrumbs that mirror the URL path for search engines.</li>
-        <li>Designed tutor cards with faculty and neighbourhood tags, so a student can judge a match at a glance.</li>
-        <li>Built the Croatia overview page around a city picker and a four-step booking explainer for in-person and online lessons.</li>
-      </ol>
-    </div>
-  </article>
   </section>
 </main>
 
@@ -564,6 +590,24 @@ figcaption b{font:600 .7rem/1.6 var(--sans);font-stretch:118%;letter-spacing:.16
   </div>
 </footer>
 
+<dialog class="player" aria-label="Video player">
+  <button type="button" class="copy player-close">Close</button>
+  <div class="player-stage">
+    <video class="pv" controls playsinline preload="none"></video>
+    <video class="pled" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
+  </div>
+  <div class="player-info">
+    <h2 class="pt"></h2>
+    <p class="desc"></p>
+    <p class="client"></p>
+    <div class="player-nav">
+      <button type="button" class="copy pprev" aria-label="Previous video">Prev</button>
+      <span class="player-count" aria-live="polite"></span>
+      <button type="button" class="copy pnext" aria-label="Next video">Next</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -576,30 +620,48 @@ if(document.readyState==='complete')hidePreload();else addEventListener('load',h
 const mast=document.querySelector('.mast');
 addEventListener('scroll',()=>mast.classList.toggle('stuck',scrollY>8),{passive:true});
 
-/* case viewers */
-const meter=s=>{const i=s.closest('.desk')?.querySelector('.meter i');if(!i)return;
-  const f=()=>{const m=s.scrollHeight-s.clientHeight;i.style.transform='scaleY('+(m>0?s.scrollTop/m:0)+')'};
-  s.addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});return f};
-document.querySelectorAll('.viewer').forEach(v=>{
-  const btns=v.querySelectorAll('.tabs button');
-  const d=v.querySelector('.js-d'),m=v.querySelector('.js-m'),cap=v.querySelector('.js-cap'),open=v.querySelector('.js-open');
-  const phone=v.querySelector('.js-phone'),none=v.querySelector('.js-none'),mcap=v.querySelector('.js-mcap');
-  const site=v.closest('.case').querySelector('h2').firstChild.textContent.trim();
-  const upd=meter(d.closest('.screen'));
-  const swap=(img,src,alt)=>{img.classList.add('swap');const go=()=>{img.src=src;img.alt=alt;img.closest('.screen').scrollTop=0;upd&&upd()};
-    reduce?go():setTimeout(go,180)};
-  d.addEventListener('load',()=>{d.classList.remove('swap');upd&&upd()});
-  m.addEventListener('load',()=>m.classList.remove('swap'));
-  btns.forEach(b=>b.addEventListener('click',()=>{
-    if(b.getAttribute('aria-pressed')==='true')return;
-    btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-    swap(d,b.dataset.d,site+' '+b.dataset.n+', desktop design');
-    cap.textContent=b.dataset.n+' · 1200 px'; open.href=b.dataset.d;
-    const hasM=!!b.dataset.m;
-    phone.hidden=!hasM; if(none)none.hidden=hasM; if(mcap)mcap.hidden=!hasM;
-    if(hasM)swap(m,b.dataset.m,site+' '+b.dataset.n+', mobile design');
-  }));
+/* motion: muted preview on hover (mouse only), full playback with sound in the player */
+const reels=[...document.querySelectorAll('.reel-media')];
+const player=document.querySelector('.player'),pv=player.querySelector('.pv'),pled=player.querySelector('.pled');
+const items=reels.map(b=>{const r=b.closest('.reel');
+  return{src:b.dataset.src,poster:b.querySelector('img').getAttribute('src'),wide:b.hasAttribute('data-wide'),led:b.dataset.led||'',
+    title:r.querySelector('h3').textContent,desc:r.querySelector('.desc').textContent,client:r.querySelector('.client').textContent}});
+reels.forEach(b=>{
+  const vs=[b,...b.closest('.reel').querySelectorAll('.led')].map(el=>el.querySelector('video'));
+  b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||reduce)return;
+    vs.forEach(v=>{v.currentTime=0;v.play().then(()=>v.parentElement.classList.add('playing')).catch(()=>{})})});
+  b.addEventListener('pointerleave',()=>vs.forEach(v=>{v.pause();v.parentElement.classList.remove('playing')}));
 });
+let cur=0,opener=null;
+const show=i=>{
+  cur=(i+items.length)%items.length;const it=items[cur];
+  player.classList.toggle('wide',it.wide);player.classList.toggle('rigged',!!it.led);
+  pv.poster=it.poster;pv.src=it.src;pv.loop=!!it.led;
+  pled.hidden=!it.led;if(it.led)pled.src=it.led;else{pled.pause();pled.removeAttribute('src')}
+  player.querySelector('.pt').textContent=it.title;
+  player.querySelector('.desc').textContent=it.desc;
+  player.querySelector('.client').textContent=it.client;
+  player.querySelector('.player-count').textContent=(cur+1)+' / '+items.length;
+  pv.play().catch(()=>{})};
+/* the LED strip follows the screen video */
+pv.addEventListener('play',()=>{if(!pled.hidden){pled.currentTime=pv.currentTime;pled.play().catch(()=>{})}});
+pv.addEventListener('pause',()=>pled.pause());
+pv.addEventListener('seeked',()=>{if(!pled.hidden)pled.currentTime=pv.currentTime});
+/* a started preview keeps its download open, and Chrome holds a second request for the same file until it ends:
+   reset the preview (preload is none, so nothing is fetched again) before the player asks for the file */
+const release=v=>{v.pause();v.parentElement.classList.remove('playing');
+  if(v.readyState>0||v.networkState===v.NETWORK_LOADING){const s=v.getAttribute('src');v.removeAttribute('src');v.load();v.setAttribute('src',s)}};
+reels.forEach((b,i)=>b.addEventListener('click',()=>{
+  opener=b;document.querySelectorAll('.reel-media video,.led video').forEach(release);
+  player.showModal();show(i)}));
+player.querySelector('.player-close').addEventListener('click',()=>player.close());
+player.querySelector('.pprev').addEventListener('click',()=>show(cur-1));
+player.querySelector('.pnext').addEventListener('click',()=>show(cur+1));
+player.addEventListener('keydown',e=>{if(e.target===pv)return;
+  if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1)});
+player.addEventListener('close',()=>{
+  [pv,pled].forEach(v=>{v.pause();v.removeAttribute('src');v.load()});
+  opener?.focus()});
 
 /* name: letters of "Antonio" trade width around the pointer on Archivo's wdth axis.
    Each frame solves for one shared offset so the word's total length never changes. */
